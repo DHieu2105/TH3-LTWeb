@@ -1,0 +1,16 @@
+﻿@model TH3.Models.Phong
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Mã phòng</label>
+        <input asp-for="@Model.Maphong" />
+        <span asp-validation-for="@Model.Maphong"></span>
+    </div>
+
+    <div>
+        <label>Mã Loại Phòng</label>
+        <input asp-for="@Model.MaLp" />
+    </div>
+
+    <button type="submit">Lưu</button>
+</form>

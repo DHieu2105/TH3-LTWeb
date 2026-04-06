@@ -1,0 +1,72 @@
+@model TH3.Models.Phong
+
+@{
+    ViewData["Title"] = "Chi tiết phòng - " + Model.Maphong;
+}
+
+<div class="container" style="margin-top: 20px; margin-bottom: 20px;">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3>@Model.Maphong</h3>
+                </div>
+                <div class="panel-body">
+                    <div style="margin-bottom: 20px;">
+                        <img src="@Model.AnhDaiDien" alt="@Model.Maphong" style="width: 100%; max-height: 400px; object-fit: cover;">
+                    </div>
+
+                    <table class="table table-hover">
+                        <tr>
+                            <td><strong>Loại phòng:</strong></td>
+                            <td>@Model.MaLpNavigation?.Kieuphong</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diện tích:</strong></td>
+                            <td>@Model.MaLpNavigation?.Dientich m²</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Giá phòng/đêm:</strong></td>
+                            <td>@Model.MaLpNavigation?.Dongiaphong.ToString("N0") đ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tình trạng:</strong></td>
+                            <td>
+                                <span class="badge badge-@(Model.TinhTrang == "Trống" ? "success" : "danger")">
+                                    @Model.TinhTrang
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Số ngày thuê tối thiểu:</strong></td>
+                            <td>@Model.SoNgayThue ngày</td>
+                        </tr>
+                    </table>
+
+                    @if (Model.TinhTrang == "Trống")
+                    {
+                        <div style="margin-top: 20px;">
+                            <a href="#" class="btn btn-primary btn-lg">Đặt phòng ngay</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4>Thông tin thêm</h4>
+                </div>
+                <div class="panel-body">
+                    <p>Mã phòng: <strong>@Model.Maphong</strong></p>
+                    <p>Mã loại phòng: <strong>@Model.MaLp</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/Phong/Index" class="btn btn-default">← Quay lại</a>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+@using TH3.Models
+@inject QlkhachSan2Context db
+
+@{
+    var deluxeSingleRooms = db.Phongs
+        .Where(p => p.MaLpNavigation.Kieuphong == "Deluxe Single")
+        .ToList();
+    
+    var loaiPhongDeluxe = db.Loaiphongs
+        .FirstOrDefault(l => l.Kieuphong == "Deluxe Single");
+}
+
+<div style="text-align: center;">
+    <h2 class="place__btn bg__color--hongkong" id="loaiPhongTitle">
+        Phòng Deluxe Single
+    </h2>
+</div>
+
+<div class="container">
+    <div class="package-menu m-b-60">     
+        <div class="row" id="phoneListContainer">
+            @if (deluxeSingleRooms != null && deluxeSingleRooms.Any())
+            {
+                @foreach (var phong in deluxeSingleRooms)
+                {
+                    <div class="col l-3 m-m-b-20 c-12">
+                        <div class="place__item">
+                            <div class="place__bg">
+                                <img src="~/LayoutTH3/Images/Rooms/@phong.AnhDaiDien" alt="@phong.Maphong" class="place__img">
+                            </div>
+                            <div class="place__info" style="padding: 0; text-align:center ">
+                                <header class="place__header">
+                                    <h3 class="place__heading">@phong.Maphong</h3>
+                                    <p class="place__location">
+                                        <i class="ri-map-pin-line"></i> @loaiPhongDeluxe?.Kieuphong
+                                    </p>
+                                </header>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col l-12">
+                    <p style="text-align: center; padding: 20px;">Hiện không có phòng Deluxe Single nào.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+function loadPhongByLoai(maLp, kieuPhong) {
+    fetch(`/Phong/GetPhongByLoai?maLp=${maLp}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Cập nhật tiêu đề
+                document.getElementById('loaiPhongTitle').textContent = `Phòng ${kieuPhong}`;
+                
+                // Xóa nội dung cũ
+                const container = document.getElementById('phoneListContainer');
+                container.innerHTML = '';
+                
+                // Nếu không có phòng
+                if (data.data.length === 0) {
+                    container.innerHTML = '<div class="col l-12"><p style="text-align: center; padding: 20px;">Hiện không có phòng loại này.</p></div>';
+                    return;
+                }
+                
+                // Thêm phòng mới
+                data.data.forEach(phong => {
+                    const html = `
+                        <div class="col l-3 m-m-b-20 c-12">
+                            <div class="place__item">
+                                <div class="place__bg">
+                                    <img src="/LayoutTH3/Images/Rooms/${phong.anhDaiDien}" alt="${phong.maphong}" class="place__img">
+                                </div>
+                                <div class="place__info" style="padding: 0; text-align:center">
+                                    <header class="place__header">
+                                        <h3 class="place__heading">${phong.maphong}</h3>
+                                        <p class="place__location">
+                                            <i class="ri-map-pin-line"></i> ${phong.kieuPhong}
+                                        </p>
+                                    </header>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+            }
+        })
+        .catch(error => console.error('Error:', error));
+}
+</script>

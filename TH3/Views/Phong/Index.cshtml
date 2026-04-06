@@ -1,0 +1,57 @@
+@model IEnumerable<TH3.Models.Phong>
+
+@{
+    ViewData["Title"] = "Danh sách phòng";
+}
+
+<div class="container" style="margin-top: 20px; margin-bottom: 20px;">
+    <div style="text-align: center;">
+        <h2 class="place__btn bg__color--hongkong">
+            @ViewBag.LoaiPhongSelected
+        </h2>
+    </div>
+
+    <div class="package-menu m-b-60">
+        <div class="row">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var phong in Model)
+                {
+                    var loaiPhong = phong.MaLpNavigation;
+                    <div class="col l-3 m-m-b-20 c-12">
+                        <div class="place__item">
+                            <div class="place__bg">
+                                <img src="@phong.AnhDaiDien" alt="@phong.Maphong" class="place__img">
+                            </div>
+                            <div class="place__info" style="padding: 0; text-align:center">
+                                <header class="place__header">
+                                    <h3 class="place__heading">@phong.Maphong</h3>
+                                    <p class="place__location">
+                                        <i class="ri-map-pin-line"></i> @loaiPhong?.Kieuphong
+                                    </p>
+                                    <p style="margin: 5px 0;">Tình trạng: <strong>@phong.TinhTrang</strong></p>
+                                    <p style="margin: 5px 0;">Diện tích: <strong>@loaiPhong?.Dientich m²</strong></p>
+                                </header>
+                                <div class="place__price" style="padding: 20px;">
+                                    <div class="place__price-right">
+                                        <span style="color: red; font-size: 23px; padding: 10px;">Giá:</span>
+                                        <span class="place__price-current">@loaiPhong?.Dongiaphong.ToString("N0") đ/đêm</span>
+                                    </div>
+                                </div>
+                                <footer class="place__footer">
+                                    <a href="/Phong/Details/@phong.Maphong" class="place__btn bg__color--berlin">Chi tiết</a>
+                                </footer>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col l-12">
+                    <p style="text-align: center; padding: 20px;">Không có phòng nào trong loại này.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
